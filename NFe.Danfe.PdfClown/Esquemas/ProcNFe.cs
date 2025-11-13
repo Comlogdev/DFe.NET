@@ -919,9 +919,75 @@ namespace NFe.Danfe.PdfClown.Esquemas
     public partial class IBSTotal
     {
         /// <summary>
+        /// Grupo IBS UF
+        /// </summary>
+        public IBSUFTotal gIBSUF { get; set; }
+        
+        /// <summary>
+        /// Grupo IBS Município
+        /// </summary>
+        public IBSMunTotal gIBSMun { get; set; }
+        
+        /// <summary>
         /// Valor total do IBS
         /// </summary>
         public double? vIBS { get; set; }
+        
+        /// <summary>
+        /// Valor do crédito presumido
+        /// </summary>
+        public double? vCredPres { get; set; }
+        
+        /// <summary>
+        /// Valor do crédito presumido condicional ou suspensão
+        /// </summary>
+        public double? vCredPresCondSus { get; set; }
+    }
+    
+    /// <summary>
+    /// Grupo IBS UF (Reforma Tributária)
+    /// </summary>
+    [Serializable]
+    [XmlType(AnonymousType = true, Namespace = Namespaces.NFe)]
+    public partial class IBSUFTotal
+    {
+        /// <summary>
+        /// Valor da diferença
+        /// </summary>
+        public double? vDif { get; set; }
+        
+        /// <summary>
+        /// Valor da devolução de tributo
+        /// </summary>
+        public double? vDevTrib { get; set; }
+        
+        /// <summary>
+        /// Valor do IBS UF
+        /// </summary>
+        public double? vIBSUF { get; set; }
+    }
+    
+    /// <summary>
+    /// Grupo IBS Município (Reforma Tributária)
+    /// </summary>
+    [Serializable]
+    [XmlType(AnonymousType = true, Namespace = Namespaces.NFe)]
+    public partial class IBSMunTotal
+    {
+        /// <summary>
+        /// Valor da diferença
+        /// </summary>
+        public double? vDif { get; set; }
+        
+        /// <summary>
+        /// Valor da devolução de tributo
+        /// </summary>
+        public double? vDevTrib { get; set; }
+        
+        /// <summary>
+        /// Valor do IBS Município
+        /// </summary>
+        public double? vIBSMun { get; set; }
     }
 
     /// <summary>
@@ -932,9 +998,29 @@ namespace NFe.Danfe.PdfClown.Esquemas
     public partial class CBSTotal
     {
         /// <summary>
+        /// Valor da diferença
+        /// </summary>
+        public double? vDif { get; set; }
+        
+        /// <summary>
+        /// Valor da devolução de tributo
+        /// </summary>
+        public double? vDevTrib { get; set; }
+        
+        /// <summary>
         /// Valor total da CBS
         /// </summary>
         public double? vCBS { get; set; }
+        
+        /// <summary>
+        /// Valor do crédito presumido
+        /// </summary>
+        public double? vCredPres { get; set; }
+        
+        /// <summary>
+        /// Valor do crédito presumido condicional ou suspensão
+        /// </summary>
+        public double? vCredPresCondSus { get; set; }
     }
 
     /// <summary>
