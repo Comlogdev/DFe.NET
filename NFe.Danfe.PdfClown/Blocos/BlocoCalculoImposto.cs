@@ -51,6 +51,47 @@ namespace NFe.Danfe.PdfClown.Blocos
 
             l.ComCampoNumerico("Valor Total da Nota", m.ValorTotalNota)
             .ComLargurasIguais();
+
+            // Adiciona linha com campos da Reforma Tributária (IBS/CBS/IS) se existirem
+            if (m.PossuiCamposReformaTributaria)
+            {
+                l = AdicionarLinhaCampos();
+
+                if (m.BaseCalculoIbsCbs.HasValue)
+                    l.ComCampoNumerico("BASE CÁLC. IBS/CBS", m.BaseCalculoIbsCbs);
+
+                if (m.ValorIbs.HasValue)
+                    l.ComCampoNumerico("VALOR DO IBS", m.ValorIbs);
+
+                if (m.ValorCbs.HasValue)
+                    l.ComCampoNumerico("VALOR DA CBS", m.ValorCbs);
+
+                if (m.ValorImpostoSeletivo.HasValue)
+                    l.ComCampoNumerico("VALOR IMP. SELETIVO", m.ValorImpostoSeletivo);
+
+                l.ComLargurasIguais();
+
+                // Segunda linha para campos adicionais da reforma
+                if (m.ValorIbsMonofasico.HasValue || m.ValorCbsMonofasica.HasValue ||
+                    m.ValorEstornoCreditoIbs.HasValue || m.ValorEstornoCreditoCbs.HasValue)
+                {
+                    l = AdicionarLinhaCampos();
+
+                    if (m.ValorIbsMonofasico.HasValue)
+                        l.ComCampoNumerico("IBS MONOFÁSICO", m.ValorIbsMonofasico);
+
+                    if (m.ValorCbsMonofasica.HasValue)
+                        l.ComCampoNumerico("CBS MONOFÁSICA", m.ValorCbsMonofasica);
+
+                    if (m.ValorEstornoCreditoIbs.HasValue)
+                        l.ComCampoNumerico("ESTORNO CRÉD. IBS", m.ValorEstornoCreditoIbs);
+
+                    if (m.ValorEstornoCreditoCbs.HasValue)
+                        l.ComCampoNumerico("ESTORNO CRÉD. CBS", m.ValorEstornoCreditoCbs);
+
+                    l.ComLargurasIguais();
+                }
+            }
         }
 
         public override PosicaoBloco Posicao => PosicaoBloco.Topo;

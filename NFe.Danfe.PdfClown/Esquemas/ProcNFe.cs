@@ -547,6 +547,21 @@ namespace NFe.Danfe.PdfClown.Esquemas
     {
         public ICMSTotal ICMSTot { get; set; }
         public ISSQNTotal ISSQNtot { get; set; }
+        
+        /// <summary>
+        /// Grupo total do imposto seletivo (Reforma Tributária)
+        /// </summary>
+        public ISTotal ISTot { get; set; }
+        
+        /// <summary>
+        /// Totais da NF-e com IBS e CBS (Reforma Tributária)
+        /// </summary>
+        public IBSCBSTotal IBSCBSTot { get; set; }
+        
+        /// <summary>
+        /// Valor total da NF-e com IBS / CBS / IS (Reforma Tributária)
+        /// </summary>
+        public double? vNFTot { get; set; }
     }
 
 
@@ -846,5 +861,201 @@ namespace NFe.Danfe.PdfClown.Esquemas
         Entrada = 0,
         [XmlEnum("1")]
         Saida = 1,
+    }
+
+    // ========== Classes da Reforma Tributária (IBS/CBS/IS) ==========
+
+    /// <summary>
+    /// Grupo total do Imposto Seletivo (Reforma Tributária)
+    /// </summary>
+    [Serializable]
+    [XmlType(AnonymousType = true, Namespace = Namespaces.NFe)]
+    public partial class ISTotal
+    {
+        /// <summary>
+        /// Valor total do Imposto Seletivo
+        /// </summary>
+        public double? vIS { get; set; }
+    }
+
+    /// <summary>
+    /// Totais da NF-e com IBS e CBS (Reforma Tributária)
+    /// </summary>
+    [Serializable]
+    [XmlType(AnonymousType = true, Namespace = Namespaces.NFe)]
+    public partial class IBSCBSTotal
+    {
+        /// <summary>
+        /// Base de cálculo do IBS e CBS
+        /// </summary>
+        public double? vBCIBSCBS { get; set; }
+
+        /// <summary>
+        /// Grupo total do IBS
+        /// </summary>
+        public IBSTotal gIBS { get; set; }
+
+        /// <summary>
+        /// Grupo total da CBS
+        /// </summary>
+        public CBSTotal gCBS { get; set; }
+
+        /// <summary>
+        /// Grupo total da Monofásica
+        /// </summary>
+        public MonoTotal gMono { get; set; }
+
+        /// <summary>
+        /// Grupo total do Estorno de Crédito
+        /// </summary>
+        public EstornoCredTotal gEstornoCred { get; set; }
+    }
+
+    /// <summary>
+    /// Grupo total do IBS (Reforma Tributária)
+    /// </summary>
+    [Serializable]
+    [XmlType(AnonymousType = true, Namespace = Namespaces.NFe)]
+    public partial class IBSTotal
+    {
+        /// <summary>
+        /// Grupo IBS UF
+        /// </summary>
+        public IBSUFTotal gIBSUF { get; set; }
+        
+        /// <summary>
+        /// Grupo IBS Município
+        /// </summary>
+        public IBSMunTotal gIBSMun { get; set; }
+        
+        /// <summary>
+        /// Valor total do IBS
+        /// </summary>
+        public double? vIBS { get; set; }
+        
+        /// <summary>
+        /// Valor do crédito presumido
+        /// </summary>
+        public double? vCredPres { get; set; }
+        
+        /// <summary>
+        /// Valor do crédito presumido condicional ou suspensão
+        /// </summary>
+        public double? vCredPresCondSus { get; set; }
+    }
+    
+    /// <summary>
+    /// Grupo IBS UF (Reforma Tributária)
+    /// </summary>
+    [Serializable]
+    [XmlType(AnonymousType = true, Namespace = Namespaces.NFe)]
+    public partial class IBSUFTotal
+    {
+        /// <summary>
+        /// Valor da diferença
+        /// </summary>
+        public double? vDif { get; set; }
+        
+        /// <summary>
+        /// Valor da devolução de tributo
+        /// </summary>
+        public double? vDevTrib { get; set; }
+        
+        /// <summary>
+        /// Valor do IBS UF
+        /// </summary>
+        public double? vIBSUF { get; set; }
+    }
+    
+    /// <summary>
+    /// Grupo IBS Município (Reforma Tributária)
+    /// </summary>
+    [Serializable]
+    [XmlType(AnonymousType = true, Namespace = Namespaces.NFe)]
+    public partial class IBSMunTotal
+    {
+        /// <summary>
+        /// Valor da diferença
+        /// </summary>
+        public double? vDif { get; set; }
+        
+        /// <summary>
+        /// Valor da devolução de tributo
+        /// </summary>
+        public double? vDevTrib { get; set; }
+        
+        /// <summary>
+        /// Valor do IBS Município
+        /// </summary>
+        public double? vIBSMun { get; set; }
+    }
+
+    /// <summary>
+    /// Grupo total da CBS (Reforma Tributária)
+    /// </summary>
+    [Serializable]
+    [XmlType(AnonymousType = true, Namespace = Namespaces.NFe)]
+    public partial class CBSTotal
+    {
+        /// <summary>
+        /// Valor da diferença
+        /// </summary>
+        public double? vDif { get; set; }
+        
+        /// <summary>
+        /// Valor da devolução de tributo
+        /// </summary>
+        public double? vDevTrib { get; set; }
+        
+        /// <summary>
+        /// Valor total da CBS
+        /// </summary>
+        public double? vCBS { get; set; }
+        
+        /// <summary>
+        /// Valor do crédito presumido
+        /// </summary>
+        public double? vCredPres { get; set; }
+        
+        /// <summary>
+        /// Valor do crédito presumido condicional ou suspensão
+        /// </summary>
+        public double? vCredPresCondSus { get; set; }
+    }
+
+    /// <summary>
+    /// Grupo total da Monofásica (Reforma Tributária)
+    /// </summary>
+    [Serializable]
+    [XmlType(AnonymousType = true, Namespace = Namespaces.NFe)]
+    public partial class MonoTotal
+    {
+        /// <summary>
+        /// Valor do IBS monofásico
+        /// </summary>
+        public double? vIBSMono { get; set; }
+
+        /// <summary>
+        /// Valor da CBS monofásica
+        /// </summary>
+        public double? vCBSMono { get; set; }
+    }
+
+    /// <summary>
+    /// Grupo total do Estorno de Crédito (Reforma Tributária)
+    /// </summary>
+    [Serializable]
+    [XmlType(AnonymousType = true, Namespace = Namespaces.NFe)]
+    public partial class EstornoCredTotal
+    {
+        /// <summary>
+        /// Valor do estorno de crédito IBS
+        /// </summary>
+        public double? vEstornoCredIBS { get; set; }
+
+        /// <summary>
+        /// Valor do estorno de crédito CBS
+        /// </summary>
+        public double? vEstornoCredCBS { get; set; }
     }
 }
