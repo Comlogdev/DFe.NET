@@ -154,9 +154,9 @@ namespace NFe.Danfe.PdfClown.Modelo
             }
         }
 
-        internal static CalculoImpostoViewModel CriarCalculoImpostoViewModel(ICMSTotal i)
+        internal static CalculoImpostoViewModel CriarCalculoImpostoViewModel(ICMSTotal i, IBSCBSTotal ibsCbsTot = null, ISTotal isTot = null)
         {
-            return new CalculoImpostoViewModel()
+            var calc = new CalculoImpostoViewModel()
             {
                 ValorAproximadoTributos = i.vTotTrib,
                 BaseCalculoIcms = i.vBC,
@@ -177,6 +177,41 @@ namespace NFe.Danfe.PdfClown.Modelo
                 vICMSUFDest = i.vICMSUFDest,
                 vICMSUFRemet = i.vICMSUFRemet
             };
+
+            // Mapeia campos da Reforma Tributária (IBS/CBS/IS)
+            if (ibsCbsTot != null)
+            {
+                calc.BaseCalculoIbsCbs = ibsCbsTot.vBCIBSCBS;
+                
+                if (ibsCbsTot.gIBS != null)
+                {
+                    calc.ValorIbs = ibsCbsTot.gIBS.vIBS;
+                }
+                
+                if (ibsCbsTot.gCBS != null)
+                {
+                    calc.ValorCbs = ibsCbsTot.gCBS.vCBS;
+                }
+                
+                if (ibsCbsTot.gMono != null)
+                {
+                    calc.ValorIbsMonofasico = ibsCbsTot.gMono.vIBSMono;
+                    calc.ValorCbsMonofasica = ibsCbsTot.gMono.vCBSMono;
+                }
+                
+                if (ibsCbsTot.gEstornoCred != null)
+                {
+                    calc.ValorEstornoCreditoIbs = ibsCbsTot.gEstornoCred.vEstornoCredIBS;
+                    calc.ValorEstornoCreditoCbs = ibsCbsTot.gEstornoCred.vEstornoCredCBS;
+                }
+            }
+
+            if (isTot != null)
+            {
+                calc.ValorImpostoSeletivo = isTot.vIS;
+            }
+
+            return calc;
         }
 
         public static DanfeViewModel CreateFromXml(ProcNFe procNfe)
@@ -283,7 +318,11 @@ namespace NFe.Danfe.PdfClown.Modelo
                 model.Duplicatas = duplicatas.ToList();
             }
 
-            model.CalculoImposto = CriarCalculoImpostoViewModel(infNfe.total.ICMSTot);
+            model.CalculoImposto = CriarCalculoImpostoViewModel(
+                infNfe.total.ICMSTot, 
+                infNfe.total.IBSCBSTot, 
+                infNfe.total.ISTot
+            );
 
             var issqnTotal = infNfe.total.ISSQNtot;
 
